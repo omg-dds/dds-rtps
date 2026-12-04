@@ -6,7 +6,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Get Artifact
-        uses: dawidd6/action-download-artifact@v6
+        uses: dawidd6/action-download-artifact@v28
         with:
           name: interoperability_report_complete
           workflow: 1_run_interoperability_tests.yml
@@ -40,7 +40,7 @@ jobs:
           mirrorDirectoryStructure: "true"
           mimeType: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
       - name: Attach detailed report html
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: detailed_report
           path: |
