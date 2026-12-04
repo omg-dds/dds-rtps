@@ -25,4 +25,11 @@ Copyright holders
 © 2024 OpenDDS Foundation.
 
 © 2024 Twin Oaks Computing, Inc.
+
 © 2024 S2E Software Systems B.V.
+
+© 2026 Rocket Software.
+
+© 2026 Olivier Esteve.
+
+© 2026 Zenzen IoT.
