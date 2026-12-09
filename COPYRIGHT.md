@@ -33,3 +33,7 @@ Copyright holders
 © 2026 Olivier Esteve.
 
 © 2026 Zenzen IoT.
+
+© 2026 Intellectus Corp.
+
+© 2026 FederatedDesigns, LLC.

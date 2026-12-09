@@ -133,7 +133,7 @@ html_show_copyright = False
 # built documents.
 #
 # The full version, including alpha/beta/rc tags.
-release = f'version 2.1 ({date.today().year})'
+release = f'version 2.2 ({date.today().year})'
 version = release
 today_fmt = '%Y'
 
