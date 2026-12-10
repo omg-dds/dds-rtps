@@ -598,6 +598,9 @@ It should follow the next rule: \
 * y: minor version
 * z: year
 
+When publishing the report, workflow 4 creates the `vx.y.z-final` Git tag,
+not a second GitHub Release.
+
 Whenever there are changes that affect functionality, the major
 or minor versions should be updated:
 * New functionality, major change -> major version
@@ -631,7 +634,8 @@ There are two cases when we will create a new release:
 Every time we create a new release we need to select which executables
 we want to maintain in the new release. This new release should contain
 the last version uploaded for every vendor.
-The executables could also be uploaded (or removed) later.
+The executables could also be uploaded (or removed) later, subject to the
+[submission deadlines](./RELEASE_PROCESS.md).
 
 ### Process of creating the release
 
