@@ -1,3 +1,12 @@
+---
+name: Release template
+about: Create or coordinate a DDS-RTPS release
+title: 'Release: v<major>.<minor>.<year>'
+labels: ''
+assignees: ''
+
+---
+
 Creating release `<release-tag>`.
 
 ## Release dates
