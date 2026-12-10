@@ -1,8 +1,10 @@
 ######################################################################
-# To compile, type:
+# To compile, create the ZIP, and print release notes, type:
 # 	make -f makefile_rti_connext_dds_linux
 # To compile with the Debug option, use:
 #   make -f makefile_rti_connext_dds_linux DEBUG=1
+# To rebuild and print a Markdown entry for the GitHub Release notes:
+#   make -f makefile_rti_connext_dds_linux release-notes
 #
 # This makefile assumes that your build environment is already correctly
 # configured. (For example, the correct version of your compiler and
@@ -28,7 +30,7 @@ LINKER_FLAGS = -m64 -static-libgcc
 split_path_name = $(subst /rti_, , $(NDDSHOME))
 
 version_name = $(lastword $(split_path_name))
-common_name = "_shape_main_linux"
+common_name = _shape_main_linux
 executable_name = $(version_name)$(common_name)
 
 TARGET_ARCH = $(CONNEXTDDS_ARCH)
@@ -67,6 +69,8 @@ AUTOGENSOURCES := shapeSupport.cxx shapePlugin.cxx shape.cxx
 EXEC          := $(executable_name)
 AUTOGENOBJS   := $(addprefix $(OBJDIR)/, $(AUTOGENSOURCES:%.cxx=%.o))
 
+include connext_release.mk
+
 $(OBJDIR)/$(EXEC) : $(AUTOGENSOURCES) $(AUTOGENOBJS) $(OBJDIR)/shape_main.o
 	$(LINKER) $(LINKER_FLAGS) -o $@ $(OBJDIR)/shape_main.o  $(AUTOGENOBJS) $(LIBS)
 
@@ -84,3 +88,4 @@ $(AUTOGENOBJS): |  objs/$(TARGET_ARCH)
 objs/$(TARGET_ARCH):
 	echo "Making directory objs/$(TARGET_ARCH)";
 	mkdir -p objs/$(TARGET_ARCH)
+
