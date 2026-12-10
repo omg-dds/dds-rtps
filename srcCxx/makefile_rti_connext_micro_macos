@@ -1,8 +1,8 @@
 ######################################################################
-# To compile, type:
-# 	make -f makefile_rti_connext_micro_linux
+# To compile, create the ZIP, and print release notes, type:
+# 	make -f makefile_rti_connext_micro_macos
 # To compile with the Debug option, use:
-#   make -f makefile_rti_connext_micro_linux DEBUG=1
+#   make -f makefile_rti_connext_micro_macos DEBUG=1
 #
 # This makefile assumes that your build environment is already correctly
 # configured. (For example, the correct version of your compiler and
@@ -27,7 +27,7 @@ product_name = $(notdir $(split_path_name))
 product_name := $(subst _dds,,$(product_name))
 
 version_name = $(lastword $(product_name))
-common_name = "_shape_main_macos"
+common_name = _shape_main_macos
 executable_name = $(version_name)$(common_name)
 
 RTIMEARCH = arm64Darwin23clang15.0
@@ -69,6 +69,9 @@ AUTOGENSOURCES := shape_boundedSupport.cxx shape_boundedPlugin.cxx shape_bounded
 
 EXEC          := $(executable_name)
 AUTOGENOBJS   := $(addprefix $(OBJDIR)/, $(AUTOGENSOURCES:%.cxx=%.o))
+
+SHA256 := shasum -a 256
+include connext_release.mk
 
 $(OBJDIR)/$(EXEC) : $(AUTOGENSOURCES) $(AUTOGENOBJS) $(OBJDIR)/shape_main.o
 	$(LINKER) $(LINKER_FLAGS)   -o $@ $(OBJDIR)/shape_main.o  $(AUTOGENOBJS) $(LIBS)
